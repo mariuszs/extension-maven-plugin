@@ -9,15 +9,9 @@ import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 
-/**
- * Goal which touches a timestamp file.
- */
 @Mojo(name = "touch", defaultPhase = LifecyclePhase.PROCESS_SOURCES)
 public class MyMojo extends AbstractMojo {
 
-  /**
-   * Location of the file.
-   */
   @Parameter(
     defaultValue = "${project.build.directory}",
     property = "outputDir",
@@ -26,29 +20,16 @@ public class MyMojo extends AbstractMojo {
   private File outputDirectory;
 
   public void execute() throws MojoExecutionException {
-    File f = outputDirectory;
-
-    if (!f.exists()) {
-      f.mkdirs();
+    if (!outputDirectory.exists()) {
+      outputDirectory.mkdirs();
     }
 
-    File touch = new File(f, "touch.txt");
+    File touch = new File(outputDirectory, "touch.txt");
 
-    FileWriter w = null;
-    try {
-      w = new FileWriter(touch);
-
+    try (FileWriter w = new FileWriter(touch)) {
       w.write("touch.txt");
     } catch (IOException e) {
       throw new MojoExecutionException("Error creating file " + touch, e);
-    } finally {
-      if (w != null) {
-        try {
-          w.close();
-        } catch (IOException e) {
-          // ignore
-        }
-      }
     }
   }
 }
