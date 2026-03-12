@@ -16,7 +16,6 @@
         <groupId>com.skillpanel</groupId>
         <artifactId>extension-maven-plugin</artifactId>
         <configuration>
-          <!-- Specify the MyMojo parameter -->
           <outputDirectory>target/test-harness/project-to-test</outputDirectory>
         </configuration>
       </plugin>
