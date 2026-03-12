@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<component-set>
+	<components>
+		<component>
+			<role>org.apache.maven.lifecycle.Lifecycle</role>
+			<implementation>org.apache.maven.lifecycle.Lifecycle</implementation>
+			<role-hint>extension-maven-plugin</role-hint>
+			<configuration>
+				<id>extension-maven-plugin</id>
+				<phases>
+					<phase>extension-not-used-phase</phase>
+				</phases>
+				<default-phases>
+					<process-sources>
+						com.skillpanel:extension-maven-plugin:${project.version}:touch
+					</process-sources>
+				</default-phases>
+			</configuration>
+		</component>
+	</components>
+</component-set>

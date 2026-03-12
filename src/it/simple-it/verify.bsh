@@ -1,0 +1,8 @@
+import java.io.File;
+
+File touchFile = new File( basedir, "target/touch.txt" );
+
+if ( !touchFile.isFile() )
+{
+    throw new Exception( "touch.txt file not found: " + touchFile );
+}
