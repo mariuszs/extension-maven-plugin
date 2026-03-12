@@ -12,7 +12,7 @@
 				</phases>
 				<default-phases>
 					<process-sources>
-						com.skillpanel:extension-maven-plugin:${project.version}:touch
+						com.skillpanel:extension-maven-plugin:touch
 					</process-sources>
 				</default-phases>
 			</configuration>
